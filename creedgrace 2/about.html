@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | Creed Grace</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicons/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon.png">
+  <link rel="shortcut icon" href="favicons/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff;
+      color: #1a3a28;
+    }
+
+    .sub-navbar {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      background-color: #ffffff;
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .sub-navbar a {
+      position: relative;
+      text-decoration: none;
+      color: #111;
+      font-weight: 600;
+      font-size: 15.5px;
+      padding: 6px 0;
+    }
+
+    .sub-navbar a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background-color: #C9A43F;
+      transition: width 0.3s ease-in-out;
+    }
+
+    .sub-navbar a:hover::after {
+      width: 100%;
+    }
+
+    .sub-nav + .about-creed-section {
+      margin-top: 30px;
+    }
+
+    .about-creed-section {
+      position: relative;
+      background-color: #fff;
+      padding: 80px 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+      color: #1a3a28;
+    }
+
+    .about-creed-section .top-right-logo {
+      position: absolute;
+      top: 25px;
+      right: 25px;
+      height: 40px;
+      opacity: 0.75;
+      z-index: 2;
+    }
+
+    .about-hero-split {
+      display: flex;
+      width: 100%;
+      min-height: 450px;
+      overflow: hidden;
+      margin-top: 0 !important;
+    }
+
+    .hero-logo-panel {
+      flex: 1;
+      background-color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    .hero-logo-panel img {
+      width: 70%;
+      max-width: 260px;
+      height: auto;
+    }
+
+    .hero-content-panel {
+      flex: 1;
+      background: linear-gradient(135deg, #1a3a28, #2e6c47, #1a3a28);
+      background-size: 300% 300%;
+      animation: glossyGreen 5s ease infinite;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 50px 40px;
+    }
+
+    @keyframes glossyGreen {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .hero-content-panel h1 {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero-content-panel p {
+      font-size: 17px;
+      line-height: 1.7;
+      margin-bottom: 30px;
+      color: #f1f1f1;
+    }
+
+    .cta-btn.alt {
+      background-color: transparent;
+      color: #c9a43f;
+      border: 2px solid #c9a43f;
+      font-weight: 600;
+      padding: 10px 22px;
+      font-size: 15px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .cta-btn.alt:hover {
+      background-color: #c9a43f;
+      color: #1a3a28;
+    }
+
+    section {
+      padding: 40px 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      position: relative;
+      font-size: 30px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 40px;
+      color: #1a3a28;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 2px;
+      background-color: #c9a43f;
+    }
+
+    .section-text {
+      font-size: 17px;
+      line-height: 1.8;
+      text-align: center;
+      color: #333;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .core-values {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 50px;
+    }
+
+    .value-box {
+      background-color: #ffffff;
+      border: 1.5px solid #e0e0e0;
+      border-left: 5px solid #c9a43f;
+      box-shadow: 0 8px 18px rgba(201, 164, 63, 0.15);
+      padding: 30px 24px;
+      border-radius: 12px;
+      flex: 1 1 280px;
+      text-align: left;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .value-box.animate-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .value-box:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(201, 164, 63, 0.2);
+    }
+
+    .value-box:nth-child(1) { transition-delay: 0.2s; }
+    .value-box:nth-child(2) { transition-delay: 0.4s; }
+    .value-box:nth-child(3) { transition-delay: 0.6s; }
+
+    .value-box h4 {
+      font-size: 20px;
+      color: #1a3a28;
+      margin-bottom: 12px;
+    }
+
+    .value-box p {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .about-hero-split {
+        flex-direction: column;
+        height: auto;
+      }
+      .hero-logo-panel img {
+        max-width: 180px;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .about-hero-split {
+        height: auto !important;
+      }
+      .hero-content-panel,
+      .hero-logo-panel {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 1024px) and (min-width: 769px) {
+      .core-values {
+        justify-content: center;
+      }
+      .value-box:nth-child(3) {
+        flex: 0 1 280px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="sub-navbar">
+    <a href="index.html" target="_blank">Home</a>
+    <a href="bot.html" target="_blank">Forex Bot</a>
+    <a href="mentorship.html" target="_blank">Mentorship</a>
+  </nav>
+
+  <section class="about-creed-section">
+    <img src="logo3.png" alt="Creed Grace Logo" class="top-right-logo" />
+    <h2 class="section-title">About Creed Grace</h2>
+    <p class="section-text">Creed Grace is a brand built on one thing: helping individuals become their most consistent and disciplined version through mentorship, strategy, and community.</p>
+    <p class="section-text">We empower aspiring traders and individuals with the mindset, tools, and guidance to build profitable systems and long-term consistency. Our core strength is not just what we teach — it's how we build people.</p>
+  </section>
+
+  <section class="about-hero-split">
+    <div class="hero-logo-panel">
+      <img src="logo3.png" alt="Creed Grace Logo">
+    </div>
+    <div class="hero-content-panel">
+      <h1>Who We Are</h1>
+      <p>We’re a team of strategy-driven traders, educators, and creators committed to helping individuals master the markets and their mindsets. Creed Grace exists to raise a new generation of traders who thrive on structure, consistency, and smart money awareness — not hype or shortcuts.</p>
+      <a href="payment.html" class="cta-btn alt">Get Started</a>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Our Purpose</h2>
+    <p class="section-text">Creed Grace was founded with one mission: to elevate individuals from confusion to clarity through structure, mindset, and community. We're more than a brand — we're a movement built on truth, systems, and results.</p>
+  </section>
+
+  <section>
+    <h2 class="section-title">Our Vision</h2>
+    <p class="section-text">We see a future where individuals take control of their growth — whether in trading, entrepreneurship, or personal development — by applying proven frameworks and accountability systems. Creed Grace is your trusted partner in this transformation.</p>
+  </section>
+
+  <section>
+    <h2 class="section-title">What We Stand For</h2>
+    <div class="core-values">
+      <div class="value-box">
+        <h4>Clarity</h4>
+        <p>We remove noise and focus on what truly drives results — no fluff, just frameworks.</p>
+      </div>
+      <div class="value-box">
+        <h4>Discipline</h4>
+        <p>Consistency isn't an act — it's a system. We help you master the boring to achieve the extraordinary.</p>
+      </div>
+      <div class="value-box">
+        <h4>Growth</h4>
+        <p>From trading to mindset, we help you expand with purpose and intention.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="text-align: center; padding-top: 0;">
+    <h2 class="section-title">Ready to Join the Creed?</h2>
+    <p class="section-text" style="margin-bottom: 30px;">Whether you're a beginner or scaling your journey, Creed Grace equips you with the clarity, confidence, and systems to elevate.</p>
+    <a href="payment.html" class="cta-btn alt">Get Started</a>
+  </section>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const boxes = document.querySelectorAll('.value-box');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animate-in');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+      boxes.forEach(box => observer.observe(box));
+    });
+  </script>
+</body>
+</html>

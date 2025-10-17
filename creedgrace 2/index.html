@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creedgrace - Home</title>
+  <!-- ✅ Favicon Setup -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicons/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #111;
+    line-height: 1.6;
+  }
+
+  /* Header */
+  header {
+    background: #ffffff;
+    padding: 5px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  .logo img {
+    height: 35px;
+  }
+
+  .logo-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a3a28;
+    margin-left: 10px;
+  }
+
+  nav ul {
+    display: flex;
+    list-style: none;
+    gap: 15px;
+  }
+
+  nav a {
+    position: relative;
+    text-decoration: none;
+    color: #444;
+    font-size: 15px;
+    font-weight: 400;
+    padding: 4px 0;
+    transition: color 0.3s ease;
+  }
+
+  nav a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background-color: #a37d1d;
+    transition: width 0.4s ease-in-out;
+  }
+
+  nav a:hover::after {
+    width: 100%;
+  }
+
+
+
+  .dropdown {
+    position: relative;
+  }
+
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    min-width: 180px;
+    z-index: 999;
+    padding: 10px 0;
+  }
+
+  .dropdown-menu li {
+    padding: 8px 20px;
+  }
+
+  .dropdown-menu li a {
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
+    display: block;
+    transition: background 0.2s ease;
+  }
+
+  .dropdown-menu li a:hover {
+    background: #f4f4f4;
+  }
+
+  /* Hero Section */
+  .hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 50px 20px;
+    flex-wrap: wrap;
+  }
+
+  .hero-text {
+    max-width: 550px;
+  }
+
+  .hero-text h1 {
+    font-size: 32px;
+    color: #1a3a28;
+  }
+  .hero-image {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end; /* push to far right */
+}
+
+
+  .hero-text p {
+    font-size: 15px;
+    margin: 15px 0;
+    color: #444;
+  }
+
+  .hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 22px;
+  padding-bottom: 10px; /* this helps on all views */
+}
+
+
+  .btn {
+    padding: 14px 24px;
+    font-weight: 600;
+    border-radius: 19px;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+  }
+
+  .btn:hover {
+    transform: scale(1.05);
+  }
+
+  .btn.gold-outline {
+    border: 2px solid #c4a240;
+    background: transparent;
+    color: #c4a240;
+  }
+
+  .btn.gold-outline:hover {
+    background: #c4a240;
+    color: #fff;
+  }
+
+  .btn.green-outline {
+    background: #1a3a28;
+    color: #fff;
+  }
+
+  .btn.green-outline:hover {
+    background: transparent;
+    border: 2px solid #1a3a28;
+    color: #1a3a28;
+  }
+
+  /* Fade-in animation */
+  @keyframes fadeInUp {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .fade-wrapper {
+    opacity: 0;
+    animation: fadeInUp 1s ease-out forwards;
+  }
+
+  /* Hero Image */
+  .hero-image img {
+    width: 350px;
+    border-radius: 16px;
+    margin: 16px auto;
+  }
+
+  /* Services */
+  .services-section {
+    padding: 50px 50px;
+    max-width: 1200px;
+    margin: 0 auto 30px auto;
+  }
+
+  .section-title {
+    font-size: 18px;
+    color: #1a3a28;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .services-grid {
+    display: flex;
+    justify-content: space-between;
+   gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .service-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05),
+                0 12px 22px -4px rgba(196, 162, 64, 0.4);
+    padding: 30px 25px;
+    text-align: center;
+    flex: 1;
+    min-width: 280px;
+    max-width: 32%;
+    transition: transform 0.3s ease;
+  }
+
+  .service-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .service-icon {
+    height: 62px;
+    margin-bottom: 15px;
+  }
+
+  .service-card h3 {
+    color: #1a3a28;
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+
+  .service-card p {
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 15px;
+  }
+
+  .service-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 1.5px solid #1a3a28;
+    color: #1a3a28;
+    font-weight: 500;
+    font-size: 14px;
+    border-radius: 18px;
+    text-decoration: none;
+    background: transparent;
+    transition: all 0.3s ease-in-out;
+  }
+
+  .service-btn:hover {
+    background-color: #1a3a28;
+    color: #fff;
+    transform: scale(1.05);
+  }
+  .service-card {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.service-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+  /* Founder Section */
+  .founder-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 60px 20px;
+    background-color: #fafafa;
+  }
+
+  .founder-info {
+    max-width: 500px;
+  }
+
+  .MEET {
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 5px;
+    letter-spacing: 0.5px;
+  }
+
+  .founder-info h2 {
+    font-size: 24px;
+    color: #1a3a28;
+    margin-bottom: 10px;
+  }
+
+  .founder-info p {
+    font-size: 15px;
+    color: #444;
+    margin-bottom: 15px;
+    font-weight: 400;
+  }
+
+  .founder-info .btn {
+    background: linear-gradient(145deg, #d9b855, #c4a240);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+    border: 2px solid transparent;
+    transition: all 0.5s ease;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  .founder-info .btn:hover {
+    background: transparent;
+    color: #c4a240;
+    border: 2px solid #c4a240;
+    box-shadow: none;
+  }
+
+  .founder-image img {
+    width: 300px;
+    border-radius: 16px;
+    margin-left: 20px;
+  }
+
+  /* Callout */
+  .callout {
+    background: #1a3a28;
+    color: #fff;
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  .callout h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+  }
+
+  .callout .btn {
+    background: #c4a240;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: 600;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+  }
+
+  /* Footer */
+  footer {
+    background: #f4f4f4;
+    padding: 3px 1px;
+    text-align: center;
+    font-size: 13px;
+    color: #777;
+  }
+
+  footer a {
+    margin: 0 10px;
+    text-decoration: none;
+    color: #777;
+    transition: color 0.3s ease;
+  }
+
+  footer a:hover {
+    color: #1a3a28;
+  }
+
+  /* Responsive - Tablet and Mobile */
+  @media (max-width: 768px) {
+
+
+    nav {
+      display: none;
+      position: absolute;
+      top: 70px;
+      left: 0;
+      width: 100%;
+      background-color: #fff;
+    }
+
+    nav.active {
+      display: block;
+    }
+
+    nav ul {
+      flex-direction: column;
+      padding: 20px;
+      gap: 10px;
+    }
+
+    .desktop-login {
+      display: none;
+    }
+
+    .mobile-login {
+      display: inline-block;
+      position: absolute;
+      right: 20px;
+      top: 12px;
+      background: #1a3a28;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 5px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .mobile-nav-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+  }
+  /* Hide on desktop */
+.mobile-nav-toggle {
+  display: none;
+}
+
+/* Show on mobile/tablet */
+@media (max-width: 768px) {
+  .mobile-nav-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+}
+.mobile-nav {
+    display: none;
+  }
+
+  @media (max-width: 1024px) {
+    .mobile-nav {
+      display: block;
+    }
+
+    .menu-login-container {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .hamburger-icon {
+    height: 22px; /* 🔹 Reduced from 28px or larger to something sleeker */
+    width: auto;
+    cursor: pointer;
+  }
+
+    .login-button {
+      background-color: #1a3a28;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 5px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .dropdown-nav {
+      display: none;
+      background: #fff;
+      padding: 20px;
+      position: relative;
+      width: 100%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+
+
+    .dropdown-nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .dropdown-nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    .dropdown-nav ul li a:hover {
+      color: #1a3a28;
+    }
+
+    /* Optional: Hide original desktop nav under 1024px */
+    .desktop-nav {
+      display: none;
+
+    }
+  }
+  /* Make header float above dropdown */
+header {
+  position: relative;
+  z-index: 1000;
+}
+
+/* Hamburger dropdown floating menu for tablet/mobile */
+.dropdown-nav {
+  display: none;
+  position: absolute;
+  top: 70px;
+  right: 15px; /* 👈 aligns it to the right */
+  left: auto; /* 👈 make sure it's not being centered */
+  width: 250px;
+  z-index: 999;
+  background: #fff;
+  padding: 18px;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+  .dropdown-nav.active {
+    display: block;
+  }
+
+  .hamburger-icon {
+    cursor: pointer;
+  }
+}
+@media (max-width: 767px) {
+  .hero {
+    flex-direction: column-reverse;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px 100px; /* bottom padding prevents overlap */
+    gap: 30px;
+  }
+
+  .hero-image {
+    width: 90%;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .hero-image img {
+    display: block;
+    margin: 0 auto;
+    width: 85%;
+    max-width: 300px;
+    height: auto;
+  }
+
+  .hero-text {
+    max-width: 100%;
+    margin-top: 20px;
+  }
+
+  .hero-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    margin-top: 30px;
+    padding: 0 10px;
+  }
+
+  .btn {
+    width: 90%;
+    max-width: 300px;
+  }
+}
+/* TABLETS: 768px – 1024px */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .hero {
+    padding: 60px 30px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 50px; /* space between image and text */
+    text-align: left;
+  }
+
+  .hero-text {
+    max-width: 45%;
+  }
+
+  .hero-text h1 {
+    font-size: 30px;
+  }
+
+  .hero-buttons {
+    margin-top: 25px;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .hero-image {
+    flex: 1;
+    text-align: center;
+  }
+
+  .hero-image img {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    display: block;
+  }
+}
+@media (min-width: 1025px) {
+  .hero {
+    justify-content: space-between;
+  }
+
+  .hero-image {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .hero-image img {
+    width: 350px;
+    margin-right: 16px;
+    margin-left: auto;
+  }
+}
+@media (max-width: 767px) {
+  .services-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .service-card {
+    max-width: 90%;
+    width: 100%;
+    padding: 20px 18px; /* smaller padding on mobile */
+    border-radius: 12px;
+  }
+
+  .service-icon {
+    height: 50px; /* slightly smaller icon */
+    margin-bottom: 12px;
+  }
+
+  .service-card h3 {
+    font-size: 16px; /* smaller heading */
+    margin-bottom: 6px;
+  }
+
+  .service-card p {
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .service-btn {
+    font-size: 13.5px;
+    padding: 8px 16px;
+    border-radius: 16px;
+  }
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+  .services-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .service-card {
+    flex: 0 1 47%;
+    max-width: 47%;
+  }
+
+  .services-grid .service-card:nth-child(3) {
+  margin: 0 auto;
+  flex: 0 1 50%;
+  max-width: 50%;
+}
+}
+@media (max-width: 767px) {
+  .founder-section {
+    flex-direction: column-reverse;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px 100px; /* extra bottom padding to prevent overlap */
+    gap: 30px;
+  }
+
+  .founder-image {
+    width: 100%;
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  .founder-image img {
+    width: 85%;
+    max-width: 320px; /* make it a bit bigger than desktop */
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .founder-info {
+    max-width: 100%;
+    margin-top: 20px;
+  }
+
+  .founder-info .btn {
+    width: 30%;
+    max-width: 300px;
+  }
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+  .founder-section {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    padding: 60px 30px;
+    text-align: left;
+  }
+
+  .founder-info {
+    flex: 1;
+    max-width: 48%;
+  }
+
+  .founder-image {
+    flex: 1;
+    max-width: 48%;
+    text-align: center;
+  }
+
+  .founder-image img {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    margin: 0 auto;
+  }
+}
+</style>
+
+</head>
+<body>
+
+  <header>
+  <!-- ✅ Left: Logo & Name (same for all screens) -->
+  <div class="logo" style="display: flex; align-items: center;">
+    <img src="logo3.png" alt="Creedgrace Logo">
+    <span class="logo-text">Creedgrace</span>
+  </div>
+
+
+
+    <!-- ✅ Dropdown Nav Menu (hidden until toggle clicked) -->
+    <nav class="dropdown-nav" id="mobileNav">
+      <ul>
+        <li><a href="#">Home</a></li>
+      <li><a href="bot.html" target="_blank">Forex Bot</a></li>
+      <li><a href="mentorship.html" target="_blank">Mentorship</a></li>
+        <li><a href="contact.html" target="_blank">Contact</a></li>
+        <li><a href="about.html" target="_blank">About</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- ✅ Desktop Nav (unchanged and always visible on large screens) -->
+  <nav class="desktop-nav">
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li class="dropdown">
+        <a href="javascript:void(0);" onclick="toggleDropdown()">Services ▾</a>
+        <ul class="dropdown-menu" id="servicesDropdown">
+          <li><a href="bot.html" target="_blank">Forex Bot</a></li>
+          <li><a href="mentorship.html" target="_blank">Mentorship</a></li>
+        </ul>
+      </li>
+      <li><a href="contact.html" target="_blank">Contact</a></li>
+      <li><a href="about.html" target="_blank">About</a></li>
+    </ul>
+  </nav>
+</header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-text">
+    <div class="fade-wrapper" style="animation-delay: 0.1s;">
+      <h1>Helping Beginners Master, And Earn In The Forex Market</h1>
+    </div>
+    <div class="fade-wrapper" style="animation-delay: 0.2s;">
+      <p>Learn how to beat inflation, gain financial independence, and grow with our community of traders.</p>
+    </div>
+    <div class="hero-buttons">
+      <div class="fade-wrapper" style="animation-delay: 0.4s;">
+        <a href="mentorship.html" class="btn green-outline" target="_blank">Join Mentorship</a>
+      </div>
+      <div class="fade-wrapper" style="animation-delay: 0.7s;">
+        <a href="bot.html" class="btn gold-outline" target="_blank">Get Bot</a>
+      </div>
+    </div>
+  </div>
+
+    <div class="hero-image">
+      <img src="creator1.jpg" alt="Mr Creed - Founder">
+    </div>
+  </section>
+
+
+  <section class="services-section">
+    <h3 class="section-title">Our Services</h3>
+    <div class="services-grid">
+      <div class="service-card">
+        <img src="Botcopy.png" alt="Bot Icon" class="service-icon" />
+        <h3>Automated Trading Bot</h3>
+        <p>Fully automated MT4/MT5 trading bot designed to trade EURUSD and Gold. Works 24/5 with real accounts, providing consistency and efficiency in the markets.</p>
+        <a href="bot.html" target="_blank" class="service-btn">Explore Bot Plans &gt;</a>
+      </div>
+
+      <div class="service-card">
+        <img src="mentorship.png" alt="Mentorship Icon" class="service-icon" />
+        <h3>Mentorship Program</h3>
+        <p>From beginner to pro with live sessions, strategy coaching, and signals. Learn how to master Forex trading fast.</p>
+        <a href="mentorship.html" class="service-btn" target="_blank">Join Mentorship</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="founder-section">
+  <div class="founder-info">
+    <p class="MEET">MEET THE CREATOR & FOUNDER</p>
+    <h2>Mr. Creed, Founder of Creedgrace Academy</h2>
+    <p>With over 5 years of experience in the Forex market, Mr. Creed has mentored hundreds of traders across Africa and beyond. His goal is to simplify trading for beginners and provide tools for consistent profitability.</p>
+    <p>Through Creedgrace, he's built a platform that delivers real-world strategies, trusted automation, and a results-driven mentorship experience.</p>
+    <a class="btn" href="about.html" target="_blank" >Learn more </a>
+  </div>
+  <div class="founder-image">
+    <img src="creator2.jpg" alt="Founder">
+  </div>
+</section>
+<section style="padding: 60px 20px; background-color: #fff; text-align: center;">
+<h3 class="section-title">Our Impact So Far</h3>
+<div class="services-grid">
+  <div class="service-card">
+    <h3>300+ Mentored Traders</h3>
+    <p>Empowered traders across Africa & beyond, to beat inflation and master the forex market.</p>
+  </div>
+  <div class="service-card">
+    <h3>$500k+ Funded Accounts</h3>
+    <p>Via prop firms using our EA and guidance, students have been able to pass challenges and get consistent payouts.</p>
+  </div>
+  <div class="service-card">
+    <h3>Full On Automation</h3>
+    <p>Transformed the trading game with ai powered trading, and made profit while you sleep possible.</p>
+  </div>
+</div>
+</section>
+
+  <footer>
+    &copy; 2025 Creedgrace. All Rights Reserved. <br>
+    <a href="https://instagram.com" target="_blank">Instagram</a>
+    <a href="https://x.com/_victorymba" target="_blank">Twitter</a>
+    <a href="https://wa.me/2347063665516" target="_blank">WhatsApp</a>
+  </footer>
+  <script>
+  // Toggle dropdown menu for Services
+  function toggleDropdown() {
+    const dropdown = document.getElementById("servicesDropdown");
+    dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+  }
+
+  // Close the services dropdown if clicked outside
+  document.addEventListener("click", function (e) {
+    const dropdown = document.getElementById("servicesDropdown");
+    if (!e.target.closest(".dropdown")) {
+      dropdown.style.display = "none";
+    }
+  });
+
+  // Show service cards with fade-up effect on scroll
+  const cards = document.querySelectorAll('.service-card');
+
+  function showOnScroll() {
+    const triggerBottom = window.innerHeight * 0.85;
+
+    cards.forEach((card, index) => {
+      const cardTop = card.getBoundingClientRect().top;
+      if (cardTop < triggerBottom) {
+        setTimeout(() => {
+          card.classList.add('show');
+        }, index * 150);
+      }
+    });
+  }
+
+  window.addEventListener('scroll', showOnScroll);
+  window.addEventListener('load', showOnScroll);
+
+  // ✅ Hamburger menu logic for mobile/tablet
+  const hamburger = document.getElementById('hamburgerToggle');
+  const mobileNav = document.getElementById('mobileNav');
+
+  if (hamburger) {
+    hamburger.addEventListener('click', () => {
+      mobileNav.classList.toggle('active');
+    });
+  }
+
+  // ✅ Close mobile nav if user clicks outside
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.mobile-nav')) {
+      mobileNav.classList.remove('active');
+    }
+  });
+</script>
+
+</body>
+</html>

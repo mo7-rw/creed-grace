@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forex Bot | Creedgrace</title>
+  <!-- ✅ Favicon Setup -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicons/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon.png">
+  <link rel="shortcut icon" href="favicons/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #111;
+      line-height: 1.6;
+    }
+    /* First Navbar */
+  .navbar {
+    background: #ffffff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    padding: 12px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+  }
+
+  .nav-container {
+    max-width: 1200px;
+    width: 100%;
+    display: flex;
+    justify-content: center; /* Center nav links */
+  }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+  }
+
+  .nav-links li a {
+    position: relative;
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    transition: color 0.3s ease;
+    padding-bottom: 4px;
+  }
+
+  .nav-links li a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    width: 0;
+    background-color: #c4a240;
+    transition: width 0.3s ease-in-out;
+  }
+
+  .nav-links li a:hover::after {
+    width: 100%;
+  }
+
+  /* Second Header (Bot Info Bar) */
+  .bot-header {
+    padding: 12px 20px;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+  }
+
+  .header-container {
+    max-width: 1200px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .header-logo {
+    height: 32px;
+  }
+
+  .header-title {
+    font-size: 16px;
+    color: #1a3a28;
+    font-weight: 600;
+  }
+
+  .brand-name {
+    font-size: 14px;
+    color: #1a3a28;
+    font-weight: 700;
+  }
+    .hero {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      padding: 60px 20px 30px; /* 🟡 Reduced bottom padding */
+      text-align: center;
+    }
+
+    .hero img {
+      width: 90%;
+      max-width: 650px;
+      border-radius: 20px;
+      margin-bottom: 30px;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      color: #1a3a28;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: #444;
+    }
+    .trading-pairs {
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.trading-pairs .eurusd {
+  color: #1a3a28; /* Dark green */
+}
+
+.trading-pairs .xauusd {
+  color: #c4a240; /* Gold */
+}
+
+
+    .features-section {
+      padding: 60px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .features-section h2 {
+      font-size: 26px;
+      color: #1a3a28;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      padding: 20px;
+      border-radius: 12px;
+      background: #f9f9f9;
+      border-left: 5px solid #1a3a28;
+      opacity: 0;
+   transform: translateY(30px);
+   transition: opacity 0.8s ease, transform 0.8s ease;
+ }
+
+ .feature-card.visible {
+   opacity: 1;
+   transform: translateY(0);
+ }
+    .feature-card p {
+      font-size: 15px;
+      color: #333;
+    }
+
+    .plans-section {
+      background: #fafafa;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .plans {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+    }
+    .plans-section h2 {
+      color: #1a3a28;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+    .plan-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 30px 22px;
+  width: 280px;
+  border: 1.5px solid #eee;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05); /* subtle bottom shadow */
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.plan-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(196, 162, 64, 0.18); /* gold-tinted hover */
+}
+    .plan-card h3 {
+      font-size: 20px;
+      color: #1a3a28;
+      margin-bottom: 10px;
+    }
+
+    .plan-card p {
+      font-size: 15px;
+      color: #555;
+    }
+
+    .plan-card .price {
+      font-size: 24px;
+      font-weight: bold;
+      margin: 15px 0;
+      color: #c4a240;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background: #1a3a28;
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      background: #14291e;
+    }
+    /* Redesigned How It Works */
+    .how-it-works-section {
+    background: #ffffff;
+    padding: 60px 20px;
+  }
+
+  .how-it-works-container {
+    max-width: 1100px;
+    margin: auto;
+    text-align: center;
+  }
+
+  .how-title {
+    font-size: 26px;
+    color: #1a3a28;
+    margin-bottom: 40px;
+    font-weight: 700;
+  }
+  .how-icon {
+  width: 60px;
+  margin-bottom: 20px;
+}
+  .how-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+  }
+
+  .how-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 30px 25px;
+    box-shadow: 0 12px 22px -4px rgba(196, 162, 64, 0.15);
+    max-width: 320px;
+    flex: 1;
+    transition: transform 0.3s ease;
+    border-bottom: 2.5px solid #1a3a28;
+  }
+
+  .how-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .how-card h3 {
+    color: #1a3a28;
+    font-size: 18px;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  .how-card p {
+    font-size: 15px;
+    color: #444;
+    line-height: 1.5;
+  }
+  .section-separator {
+  height: 4px;
+  width: 80px;
+  margin: 30px auto 0;
+  background: linear-gradient(90deg, #c4a240, #1a3a28);
+  border-radius: 4px;
+}
+
+.testimonials-section {
+  padding: 70px 20px 30px;
+  text-align: center;
+  background: #ffffff;
+}
+
+.testimonial-title {
+  font-size: 26px;
+  color: #1a3a28;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+/* ===== TESTIMONIAL CAROUSEL ===== */
+.carousel {
+  position: relative;
+  max-width: 600px;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 16px;
+  max-height: 400px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+
+  /* sleek thin gradient border */
+  border: 2px solid transparent;
+  background-clip: padding-box, border-box;
+  background-origin: border-box;
+
+}
+
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.6s ease-in-out;
+}
+
+.carousel-item {
+  min-width: 100%;
+  height: 400px; /* match your carousel height */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.carousel-item video {
+  max-height: 100%;
+  max-width: 100%;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+
+/* Gradient background styles */
+.carousel-item:nth-child(odd) {
+  background: linear-gradient(145deg, #a2c3b2, #4a7158, #1a3a28); /* green side */
+}
+
+.carousel-item:nth-child(even) {
+  background: linear-gradient(145deg, #f5e1a4, #d4af37, #b98c1d); /* gold side */
+}
+
+.carousel-item img {
+  max-height: 100%;
+  max-width: 100%;
+  border-radius: 12px;
+  object-fit: contain; /* makes image fit nicely inside */
+}
+
+
+/* Arrows */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.1); /* transparent glassy */
+  border: 2px solid transparent;
+  border-radius: 50%;
+  padding: 10px;
+  font-size: 22px;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0.4;
+}
+
+.carousel-btn:hover {
+  background: rgba(1, 50, 32, 0.9); /* dark green hover */
+  border-color: #d4af37; /* gold ring */
+  opacity: 1;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-btn.prev {
+   left: 15px;
+ }
+.carousel-btn.next {
+   right: 15px;
+  }
+
+/* Dots */
+.carousel-dots {
+  position: absolute;
+  bottom: 15px; /* move inside the carousel */
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.carousel-dots button {
+  height: 12px;
+  width: 12px;
+  margin: 0;
+  border-radius: 50%;
+  border: none;
+  background: #D5D5D5; /* dark grey before active */
+  cursor: pointer;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.carousel-dots button.active {
+  background: #013220; /* your dark green active */
+  box-shadow: 0 0 6px rgba(1, 50, 32, 0.9); /* glowing dark green */
+}
+.lightbox {
+  display: none; /* hidden by default */
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.85);
+  justify-content: center;
+  align-items: center;
+}
+
+/* Force lightbox media into a consistent viewport area */
+.lightbox-content {
+  width: 90vw;      /* take up 90% of viewport width */
+  height: 90vh;     /* take up 90% of viewport height */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.2); /* faint transparent dark */
+   /* or simply remove background entirely */
+   background: none;
+  border-radius: 12px;
+  overflow: hidden;
+  opacity: 1;
+ transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.fade-in {
+  opacity: 1 !important;
+  transform: translateX(0);
+}
+.fade-out {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+/* Images and videos fit nicely inside */
+.lightbox-content img,
+.lightbox-content video {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;  /* always keep proportions */
+  border-radius: 12px;
+}
+
+
+/* Hide navigation buttons */
+.lightbox-btn {
+  display: none !important;
+}
+
+.lightbox .close {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  color: #fff;
+  font-size: 40px;
+  cursor: pointer;
+}
+.lightbox-content-wrapper {
+transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.lightbox-content-wrapper.fade-in {
+  opacity: 1;
+}
+.lightbox-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  font-size: 36px;
+  color: #fff;
+  cursor: pointer;
+  padding: 12px;
+  border-radius: 50%;
+  opacity: 0.6;
+  transition: all 0.3s ease;
+}
+
+.lightbox-btn:hover {
+  background: rgba(1, 50, 32, 0.9);
+  opacity: 1;
+  transform: translateY(-50%) scale(1.1);
+}
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.lightbox-content-wrapper.animate {
+  animation: fadeSlide 0.5s ease forwards;
+}
+
+
+    @keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.plan-card:nth-child(1) {
+  animation: slideInLeft 1.4s ease-out forwards;
+  animation-delay: 0.2s;
+  opacity: 0;
+}
+
+.plan-card:nth-child(2) {
+  animation: slideInUp 1.4s ease-out forwards;
+  animation-delay: 0.6s;
+  opacity: 0;
+}
+
+.plan-card:nth-child(3) {
+  animation: slideInRight 1.4s ease-out forwards;
+  animation-delay: 1s;
+  opacity: 0;
+}
+
+
+.hero img {
+  animation: fadeInUp 1s ease-out 0.3s forwards;
+  opacity: 0;
+}
+
+    @media (min-width: 768px) {
+      .hero {
+        flex-direction: row;
+        text-align: left;
+        justify-content: space-between;
+      }
+
+      .hero div {
+        flex: 1;
+        padding: 0 20px;
+      }
+    }
+    @media (min-width: 1025px) {
+  .features-grid .feature-card:last-child:nth-child(3n+1):not(:only-child) {
+    grid-column: 2; /* Center it in 3-column grid */
+  }
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+  .hero {
+    flex-direction: row;
+    text-align: left;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .hero div {
+    flex: 1;
+    padding: 0 20px;
+  }
+
+  .hero img {
+    max-width: 420px; /* smaller than desktop */
+    width: 100%;
+    margin: 0;
+  }
+
+  .hero h1 {
+    font-size: 30px; /* slightly reduced */
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+}
+@media (max-width: 768px) {
+.how-cards {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.how-card {
+  width: 90%;
+  padding: 20px 16px;
+  text-align: center;
+  border-radius: 16px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.04);
+  background-color: #ffffff;
+   flex: 0 1 300px; /* prevents over-stretching, keeps spacing consistent */
+}
+
+.how-card img {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 12px;
+}
+
+.how-card h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.how-card p {
+  font-size: 14px;
+  color: #444;
+}
+}
+@media (max-width: 768px) {
+  .features-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .feature-card {
+    width: 90%;
+    max-width: 320px;
+    text-align: left;
+    padding: 16px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 768px) {
+  .plans-section {
+    padding: 40px 16px;
+  }
+
+  .plans {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .plan-card {
+    width: 80%;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.03);
+  }
+
+  .plan-card h3 {
+    font-size: 16px;
+  }
+
+  .plan-card .price {
+    font-size: 20px;
+  }
+
+  .plan-card p {
+    font-size: 14px;
+  }
+
+  .plan-card .btn {
+    font-size: 14px;
+    padding: 10px 20px;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <!-- First Navbar: Main Navigation (Centered, No Creedgrace on Right) -->
+  <header>
+    <nav class="navbar">
+      <div class="nav-container">
+        <ul class="nav-links">
+          <li><a href="index.html" >Home</a></li>
+          <li><a href="mentorship.html"  target="_blank">Mentorship</a></li>
+          <li><a href="contact.html">Contact me</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Second Navbar: Bot Header with Logo and Creedgrace -->
+  <header class="bot-header">
+    <div class="header-container">
+      <div class="logo-group">
+        <img src="logo3.png" alt="Bot Logo" class="header-logo" />
+        <span class="header-title">Forex Bot</span>
+      </div>
+      <div class="brand-name">by Creedgrace</div>
+    </div>
+  </header>
+  <section class="hero">
+  <div>
+    <h1>The Future of Trading is Automated</h1>
+    <p>
+      Leverage our AI-powered Forex Bot to trade 24/5, earn passively in dollars,
+      and protect your capital with smart risk tools. Fully tested, backed by strategy,
+      and ready to grow with you.
+    </p>
+
+    <!-- Trading pairs info -->
+    <p class="trading-pairs">
+      Trade
+      <span class="eurusd">EURUSD</span> and
+      <span class="xauusd">XAUUSD</span>
+      with freedom
+    </p>
+  </div>
+  <img src="botherocopy.png" alt="Forex Bot Devices">
+</section>
+
+  <section class="features-section">
+    <h2>Bot Features</h2>
+    <div class="features-grid">
+      <div class="feature-card"><p>✅ Fully Automated Trading – No manual work needed</p></div>
+      <div class="feature-card"><p>📊 Built-In Risk Management – Protects your capital smartly</p></div>
+      <div class="feature-card"><p>📉 Consistent Daily Profits – Designed for stable growth</p></div>
+      <div class="feature-card"><p>⚙️ Works 24/5 – Trades even while you sleep</p></div>
+      <div class="feature-card"><p>📈 Tested & Optimized Strategies – Backtested for real market conditions</p></div>
+      <div class="feature-card"><p>💵 Earn in Dollars Passively – Just fund, connect, and watch it trade</p></div>
+      <div class="feature-card"><p>🧠 AI-Enhanced Logic – Smart decision-making in real time</p></div>
+      <div class="feature-card"><p>🔐 Secure & Private – Only you have access to your funds</p></div>
+      <div class="feature-card"><p>🤀 Easy Setup & Integration – MT4/MT5 ready in minutes</p></div>
+      <div class="feature-card"><p>🧱‍💻 Ongoing Support & Updates – We help you stay profitable</p></div>
+    </div>
+  </section>
+  <section class="how-it-works-section">
+  <div class="how-it-works-container">
+    <h2 class="how-title">How It Works</h2>
+    <div class="how-cards">
+      <div class="how-card">
+      <img src="first.png" alt="Step 1" class="how-icon" />
+      <h3>📦 Choose a Plan</h3>
+      <p>Select the perfect plan to match your trading goals.</p>
+    </div>
+
+      <div class="how-card">
+      <img src="second.png" alt="Step 1" class="how-icon" />
+        <h3>🔌 Bot Setup & Connection</h3>
+        <p>We help you connect your bot to your MT4/MT5 account securely.</p>
+      </div>
+      <div class="how-card">
+        <img src="third.png" alt="Step 1" class="how-icon" />
+        <h3>💸 Start Earning</h3>
+        <p>Relax while the bot trades for you and grows your profits passively.</p>
+      </div>
+    </div>
+  </div>
+  <section class="testimonials-section">
+    <h2 class="testimonial-title">What Our Traders Say</h2>
+
+    <div class="carousel">
+      <div class="carousel-track">
+        <!-- Testimonials 1 - 5 (images) -->
+        <div class="carousel-item"><img src="testimonial 1.jpg" alt="Trader 1"></div>
+        <div class="carousel-item"><img src="testimonial 2.jpg" alt="Trader 2"></div>
+        <div class="carousel-item"><img src="testimonial 3.jpg" alt="Trader 3"></div>
+        <div class="carousel-item"><img src="testimonial 4.jpg" alt="Trader 4"></div>
+        <div class="carousel-item"><img src="testimonial 5.jpg" alt="Trader 5"></div>
+
+        <!-- Testimonial 6 (video) -->
+        <div class="carousel-item">
+          <video  controls muted>
+            <source src="testimonial 6.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+        <!-- Testimonials 7 - 9 (images) -->
+        <div class="carousel-item"><img src="testimonial 7.jpg" alt="Trader 7"></div>
+        <div class="carousel-item"><img src="testimonial 8.jpg" alt="Trader 8"></div>
+        <div class="carousel-item"><img src="testimonial 9.jpg" alt="Trader 9"></div>
+
+        <!-- Testimonial 10 (video) -->
+        <div class="carousel-item">
+          <video  controls muted>
+            <source src="testimonial 10.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+        <!-- Testimonials 11 - 17 (images) -->
+        <div class="carousel-item"><img src="testimonial 11.jpg" alt="Trader 11"></div>
+        <div class="carousel-item"><img src="testimonial 12.jpg" alt="Trader 12"></div>
+        <div class="carousel-item"><img src="testimonial 13.jpg" alt="Trader 13"></div>
+        <div class="carousel-item"><img src="testimonial 14.jpg" alt="Trader 14"></div>
+        <div class="carousel-item"><img src="testimonial 15.jpg" alt="Trader 15"></div>
+        <div class="carousel-item"><img src="testimonial 16.jpg" alt="Trader 16"></div>
+        <div class="carousel-item"><img src="testimonial 17.jpg" alt="Trader 17"></div>
+      </div>
+
+      <!-- Controls -->
+      <button class="carousel-btn prev">❮</button>
+      <button class="carousel-btn next">❯</button>
+
+      <!-- Dots -->
+      <div class="carousel-dots"></div>
+    </div>
+    <div id="lightbox" class="lightbox">
+      <span class="close">&times;</span>
+
+      <!-- Wrapper for media -->
+      <div class="lightbox-content-wrapper">
+        <!-- content (image/video) will be injected dynamically -->
+      </div>
+
+
+  </section>
+</section>
+<div class="section-separator"></div>
+  <section class="plans-section">
+    <h2>Get Access</h2>
+    <div class="plans">
+      <div class="plan-card">
+        <h3>Monthly Plan</h3>
+        <p class="price">$50</p>
+        <p>Perfect for trying out the bot with full features.</p>
+        <a href="payment.html" class="btn" target="_blank">Subscribe Now</a>
+      </div>
+      <div class="plan-card">
+        <h3>Yearly Plan</h3>
+        <p class="price">$250</p>
+        <p>Best value for long-term profits and growth.</p>
+        <a href="payment.html" class="btn" target="_blank">Subscribe Now</a>
+      </div>
+      <div class="plan-card">
+        <h3>Lifetime Access</h3>
+        <p class="price">$500</p>
+        <p>One-time payment for unlimited bot usage.</p>
+        <a href="payment.html" class="btn" target="_blank">Subscribe Now</a>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <script>
+    /* ==== Feature cards scroll animation ==== */
+    const featureCards = document.querySelectorAll('.feature-card');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    featureCards.forEach(card => observer.observe(card));
+
+    /* ==== Carousel ==== */
+    const track = document.querySelector('.carousel-track');
+    const items = Array.from(track.children);
+    const nextButton = document.querySelector('.next');
+    const prevButton = document.querySelector('.prev');
+    const dotsNav = document.querySelector('.carousel-dots');
+    let currentIndex = 0;
+
+    // Create dots
+    items.forEach((_, index) => {
+      const dot = document.createElement('button');
+      if (index === 0) dot.classList.add('active');
+      dotsNav.appendChild(dot);
+    });
+    const dots = Array.from(dotsNav.children);
+
+    function updateCarousel(index) {
+      track.style.transform = `translateX(-${index * 100}%)`;
+      dots.forEach(dot => dot.classList.remove('active'));
+      dots[index].classList.add('active');
+      currentIndex = index;
+      handleVideoPlayback(index);
+    }
+
+    function handleVideoPlayback(index) {
+      items.forEach((item, i) => {
+        const video = item.querySelector("video");
+        if (video) {
+          if (i === index) {
+            video.currentTime = 0;
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+            video.currentTime = 0;
+          }
+        }
+      });
+    }
+
+    nextButton.addEventListener("click", () => {
+      const newIndex = (currentIndex + 1) % items.length;
+      updateCarousel(newIndex);
+    });
+
+    prevButton.addEventListener("click", () => {
+      const newIndex = (currentIndex - 1 + items.length) % items.length;
+      updateCarousel(newIndex);
+    });
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener("click", () => updateCarousel(index));
+    });
+
+    // Auto-slide
+    let autoSlide = setInterval(() => {
+      let newIndex = (currentIndex + 1) % items.length;
+      updateCarousel(newIndex);
+    }, 5000);
+
+    // Pause auto-slide during video
+    const carouselVideos = document.querySelectorAll('.carousel-item video');
+    carouselVideos.forEach(video => {
+      video.addEventListener('play', () => clearInterval(autoSlide));
+      video.addEventListener('ended', () => {
+        autoSlide = setInterval(() => {
+          let newIndex = (currentIndex + 1) % items.length;
+          updateCarousel(newIndex);
+        }, 5000);
+      });
+    });
+
+    /* ==== Lightbox (Images + Videos) ==== */
+    const mediaItems = document.querySelectorAll(".carousel-item img, .carousel-item video");
+    const lightbox = document.getElementById("lightbox");
+    const closeBtn = document.querySelector(".lightbox .close");
+    const container = lightbox.querySelector(".lightbox-content-wrapper");
+
+    let currentMediaIndex = -1;
+
+    // Open lightbox
+    mediaItems.forEach((item, index) => {
+      item.addEventListener("click", () => {
+        lightbox.style.display = "flex";
+        currentMediaIndex = index;
+        loadMedia(currentMediaIndex);
+      });
+    });
+
+    // Load media with fade animation
+    function loadMedia(index) {
+      container.classList.remove("fade-in", "fade-out");
+      container.classList.add("fade-out");
+
+      setTimeout(() => {
+        container.innerHTML = "";
+
+        // Create wrapper
+        const wrapper = document.createElement("div");
+        wrapper.classList.add("lightbox-content");
+
+        const item = mediaItems[index].cloneNode(true);
+
+        if (item.tagName.toLowerCase() === "video") {
+          item.controls = true;
+          item.autoplay = true;
+        }
+
+        wrapper.appendChild(item);
+        container.appendChild(wrapper);
+
+        container.classList.remove("fade-out");
+        container.classList.add("fade-in");
+      }, 300);
+    }
+
+    // Close lightbox
+    closeBtn.addEventListener("click", () => {
+      lightbox.style.display = "none";
+      container.innerHTML = "";
+    });
+    lightbox.addEventListener("click", (e) => {
+      if (!e.target.closest(".lightbox-content")) {
+        lightbox.style.display = "none";
+        container.innerHTML = "";
+      }
+    });
+
+    // Keyboard navigation
+    document.addEventListener("keydown", (e) => {
+      if (lightbox.style.display === "flex") {
+        if (e.key === "Escape") {
+          lightbox.style.display = "none";
+        } else if (e.key === "ArrowRight") {
+          currentMediaIndex = (currentMediaIndex + 1) % mediaItems.length;
+          loadMedia(currentMediaIndex);
+        } else if (e.key === "ArrowLeft") {
+          currentMediaIndex = (currentMediaIndex - 1 + mediaItems.length) % mediaItems.length;
+          loadMedia(currentMediaIndex);
+        }
+      }
+    });
+
+    // Swipe (mobile/tablet)
+    let startX = 0;
+    lightbox.addEventListener("touchstart", (e) => startX = e.touches[0].clientX);
+    lightbox.addEventListener("touchend", (e) => {
+      let diffX = e.changedTouches[0].clientX - startX;
+      if (diffX > 50) {
+        currentMediaIndex = (currentMediaIndex - 1 + mediaItems.length) % mediaItems.length;
+        loadMedia(currentMediaIndex);
+      } else if (diffX < -50) {
+        currentMediaIndex = (currentMediaIndex + 1) % mediaItems.length;
+        loadMedia(currentMediaIndex);
+      }
+    });
+
+    // Lightbox navigation buttons
+    const prevLightboxBtn = document.querySelector(".lightbox-prev");
+    const nextLightboxBtn = document.querySelector(".lightbox-next");
+
+    prevLightboxBtn.addEventListener("click", () => {
+      currentMediaIndex = (currentMediaIndex - 1 + mediaItems.length) % mediaItems.length;
+      loadMedia(currentMediaIndex);
+    });
+
+    nextLightboxBtn.addEventListener("click", () => {
+      currentMediaIndex = (currentMediaIndex + 1) % mediaItems.length;
+      loadMedia(currentMediaIndex);
+    });
+  </script>
+
+
+</body>
+</html>

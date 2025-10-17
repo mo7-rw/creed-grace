@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Payment — Creed Grace</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicons/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <!-- Replace with your GA snippet if needed -->
+  <!-- Google Analytics: paste your GA/Tag manager snippet here -->
+
+  <style>
+    :root{
+      --green: #1a3a28;
+      --gold: #c4a240;
+      --muted: #f5f5f5;
+      --glass: rgba(255,255,255,0.8);
+      --radius: 12px;
+      --shadow: 0 10px 30px rgba(26,58,40,0.08);
+      --accent-shadow: 0 12px 28px rgba(196,162,64,0.12);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,#fff,#fbfbfb);
+      color:#111;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:28px 18px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+    }
+
+    .shell{
+      width:100%;
+      max-width:980px;
+      background: #fff;
+      border-radius:18px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:18px 22px;
+      border-bottom:1px solid #f0f0f0;
+      background:linear-gradient(180deg, rgba(250,250,250,0.9), #fff);
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .brand img{width:44px;height:44px;object-fit:contain;border-radius:8px}
+    .brand h1{font-size:18px;margin:0;color:var(--green);font-weight:700}
+    .brand p{margin:0;font-size:12px;color:#666}
+
+    main{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      padding:28px;
+    }
+
+    /* Left column (form & instructions) */
+    .panel{
+      background:transparent;
+      border-radius:12px;
+      padding:4px 0;
+    }
+
+    .card{
+      background:var(--glass);
+      border-radius:12px;
+      padding:22px;
+      box-shadow:var(--accent-shadow);
+      border:1px solid rgba(0,0,0,0.03);
+      margin-bottom:18px;
+      backdrop-filter: blur(6px);
+    }
+
+    label{display:block;font-weight:600;color:#333;margin-bottom:8px;font-size:13px}
+    .row{display:flex;gap:12px;align-items:center}
+    .field, select, input[type="text"], input[type="email"]{
+      width:100%;
+      padding:12px 14px;
+      border-radius:10px;
+      border:1px solid #e6e6e6;
+      background:#fff;
+      font-size:14px;
+      outline:none;
+      transition:box-shadow .18s ease, transform .12s ease;
+    }
+    .field:focus, select:focus { box-shadow: 0 6px 18px rgba(26,58,40,0.06); transform: translateY(-1px); }
+
+    select {
+      -webkit-appearance:none;
+      -moz-appearance:none;
+      appearance:none;
+      background-image: linear-gradient(45deg, transparent 50%, #999 50%), linear-gradient(135deg, #999 50%, transparent 50%);
+      background-position: calc(100% - 18px) calc(1em + 2px), calc(100% - 13px) calc(1em + 2px);
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+      padding-right:44px;
+    }
+
+    .muted{font-size:13px;color:#666;margin-top:8px}
+
+    .wallet-box{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .wallet-display{
+      font-family:monospace;
+      background:#fff;
+      border:1px dashed #eee;
+      padding:10px 12px;
+      border-radius:10px;
+      flex:1;
+      word-break:break-all;
+      font-size:13px;
+    }
+
+    .btn{
+      background:var(--green);
+      color:#fff;
+      padding:11px 16px;
+      border-radius:10px;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      font-weight:700;
+      border:none;
+      cursor:pointer;
+      box-shadow: 0 8px 18px rgba(26,58,40,0.12);
+      transition: transform .12s ease, box-shadow .12s ease, opacity .12s;
+    }
+    .btn.secondary{
+      background:transparent;
+      color:var(--green);
+      border:2px solid var(--green);
+      box-shadow:none;
+      font-weight:600;
+    }
+    .btn:active{transform:translateY(1px)}
+    .btn[disabled]{opacity:.6;cursor:not-allowed;transform:none}
+
+    /* Right column (preview + QR/summary) */
+    .summary{
+      padding:20px;
+      border-radius:12px;
+    }
+
+    .plan-summary{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      margin-bottom:12px;
+    }
+    .plan-summary .label{font-size:12px;color:#777}
+    .plan-summary .value{font-weight:800;color:var(--green);font-size:22px}
+
+    .qr{
+      width:100%;
+      max-width:280px;
+      aspect-ratio:1/1;
+      margin:0 auto 10px auto;
+      border-radius:12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(180deg,#fff,#fafafa);
+      border:1px solid #f0f0f0;
+      box-shadow: var(--accent-shadow);
+        }
+        /* QR Loader Animation */
+    .qr-loader {
+      width: 40px;
+      height: 40px;
+      border: 3px solid #ddd;
+      border-top-color: var(--green);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+      .qr img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    background: #fff;
+    border-radius: 10px;
+    padding: 0px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .qr img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  }
+
+
+    .small{
+      font-size:13px;color:#555;
+    }
+
+    .copy-btn {
+      background: linear-gradient(90deg,var(--gold),#c9a43f);
+      color:#fff;
+      padding:8px 12px;
+      border-radius:10px;
+      border:none;
+      cursor:pointer;
+      font-weight:700;
+    }
+
+    .notice{
+      font-size:13px;
+      color:#444;
+      margin-top:8px;
+      line-height:1.3;
+    }
+
+    .toast{
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      background:var(--green);
+      color:#fff;
+      padding:10px 14px;
+      border-radius:10px;
+      box-shadow: 0 8px 22px rgba(26,58,40,0.2);
+      transform:translateY(10px);
+      opacity:0;
+      pointer-events:none;
+    }
+    .toast.show{opacity:1;transform:translateY(0);pointer-events:auto}
+
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+
+    /* mobile */
+    @media (max-width:980px){
+      main{grid-template-columns:1fr; padding:18px}
+      .qr{height:160px}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="shell" role="application" aria-label="Creed Grace payment page">
+    <header>
+      <div class="brand" aria-hidden="false">
+        <img src="logo3.png" alt="Creed Grace logo" />
+        <div>
+          <h1>Creed Grace</h1>
+          <p>Secure manual payments </p>
+        </div>
+      </div>
+      <div style="text-align:right;font-size:13px;color:#666">
+        <div style="font-weight:700;color:var(--green)">Payments</div>
+        <div style="font-size:12px">Crypto — USDT (TRC20/BEP20)</div>
+        <div style="font-size:12px">Bank Transfer — (USD/NGN)</div>
+      </div>
+    </header>
+
+    <main>
+      <!-- LEFT: form -->
+      <section class="panel" aria-labelledby="payment-form-title">
+        <div class="card" id="payment-form">
+          <h2 id="payment-form-title" style="margin:0 0 12px 0;color:var(--green)">Make a payment</h2>
+
+          <label for="fullname">Your full name</label>
+          <input id="fullname" class="field" type="text" placeholder="John Doe" required />
+
+          <div style="height:12px"></div>
+
+          <label for="service">Choose a service</label>
+        <select id="service" aria-label="Service selection">
+          <option value="bot" selected>Trading Bot</option>
+          <option value="mentorship">Mentorship</option>
+        </select>
+
+        <div style="height:14px"></div>
+
+        <label for="plan">Choose a plan</label>
+        <select id="plan" aria-label="Plan selection">
+          <option value="monthly" data-price="50">Monthly — $50</option>
+          <option value="yearly" data-price="250">Yearly — $250</option>
+          <option value="lifetime" data-price="500">Lifetime — $500</option>
+        </select>
+
+
+          <div style="height:12px"></div>
+          <!-- New: Payment Method Selector -->
+          <label for="method">Payment Method</label>
+          <select id="method" aria-label="Payment method selection">
+            <option value="bank" selected>Bank Transfer</option>
+            <option value="crypto">Crypto</option>
+          </select>
+
+          <div style="height:14px"></div>
+
+            <!-- This label text will change dynamically -->
+        <label for="network" id="networkLabel">Currency</label>
+        <select id="network" aria-label="Payment network or currency selection">
+          <option value="usd">USD</option>
+          <option value="ngn">NGN (Naira)</option>
+        </select>
+
+
+          <div style="height:14px"></div>
+
+          <label>Wallet address</label>
+          <div class="wallet-box">
+            <div class="wallet-display" id="walletAddr" aria-live="polite">TEXAMPLE_TRC20_ADDRESS_ABC123</div>
+            <button class="copy-btn" id="copyWallet" type="button" title="Copy wallet">Copy</button>
+          </div>
+
+          <div style="height:10px"></div>
+          <div class="muted">Tip: click copy, then paste in WhatsApp message. Attach payment screenshot in WhatsApp for verification.</div>
+
+          <div style="height:28px"></div>
+
+          <div class="actions">
+            <button id="copyAll" class="btn secondary" type="button">Copy wallet & details</button>
+
+            <!-- WhatsApp link will be dynamically generated -->
+            <button id="payBtn" class="btn" type="button" title="Open WhatsApp">Confirm Payment → WhatsApp</button>
+          </div>
+
+          <p class="notice" style="margin-top:14px">
+            After clicking the WhatsApp button you will be taken to a chat with Mr. Creed.
+            Please attach your payment screenshot there. He will confirm manually and update your access.
+          </p>
+        </div>
+
+        <!-- small FAQ / instructions -->
+        <div class="card">
+          <h3 style="margin:0 0 10px 0;color:var(--green)">How this works </h3>
+          <ol style="padding-left:18px">
+            <li>Select a Service and Choose a plan</li>
+            <div style="height:7px"></div>
+            <li>Choose a Payment Method and Copy the wallet address or account number then proceed with the payment</li>
+            <div style="height:7px"></div>
+            <li>Click "Confirm Payment" to open WhatsApp with a prefilled message — attach screenshot there for verification.</li>
+            <div style="height:7px"></div>
+            <li>Mr. Creed will confirm manually and grant access.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- RIGHT: summary / QR -->
+      <aside class="summary">
+        <div class="card">
+          <div class="plan-summary" aria-live="polite">
+            <div class="label">Selected plan</div>
+            <div class="value" id="summaryPlan">Monthly — $50</div>
+          </div>
+
+          <div style="height:10px"></div>
+
+          <div class="label">Pay with</div>
+          <div style="display:flex;gap:10px;align-items:center;margin-top:8px">
+            <div style="font-weight:700;color:var(--green)" id="summaryNetwork">TRC20</div>
+          <div style="font-size:13px;color:#fff"></div>
+          </div>
+
+          <div style="height:16px"></div>
+
+          <div class="qr" id="qrContainer" role="img" aria-label="QR code preview">
+    <div style="text-align:center;color:#888">
+      <div style="font-weight:700;color:#444">QR preview</div>
+      <div style="font-size:13px;margin-top:8px;color:#999">(Replace with a real QR image if available)</div>
+    </div>
+  </div>
+
+
+          <div style="display:flex;gap:10px;align-items:center;justify-content:space-between">
+            <div>
+              <div class="small">Wallet</div>
+              <div class="small" id="summaryWallet" style="font-family:monospace;margin-top:6px">TEXAMPLE_TRC20_ADDRESS_ABC123</div>
+            </div>
+            <div style="text-align:right">
+              <div class="small">Amount</div>
+              <div style="font-weight:800;color:var(--green);font-size:20px" id="summaryAmount">$50</div>
+            </div>
+          </div>
+
+          <div style="height:12px"></div>
+          <button id="copySummary" class="copy-btn" style="width:100%">Copy summary</button>
+
+        </div>
+
+        <div class="card">
+          <h4 style="margin:0 0 8px 0;color:var(--green)">Need help?</h4>
+          <p class="small" style="margin:0 0 12px 0">If you have trouble, send a direct message on WhatsApp or Email with your order details.</p>
+          <div style="display:flex;gap:8px">
+            <a class="btn secondary" href="mailto:Wealthuntold72@gmail.com?subject=Payment%20help" target="_blank" style="display:inline-flex;align-items:center">Email Support</a>
+            <a class="btn" id="openWhatsAppHelp"  href="https://wa.me/2347063665516" target="_blank" style="text-decoration:none">WhatsApp Support</a>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="toast" class="toast">Copied to clipboard</div>
+
+  <script>
+  // ✅ Real accounts and wallets
+  const ACCOUNTS_AND_WALLETS = {
+    bank: {
+      usd: {
+        label: 'Grey USD Account',
+        number: '210641168528 — Victory Oluebube (Grey USD)'
+      },
+      ngn: {
+        label: 'Opay NGN Account',
+        number: '7063665516 — Victory Oluebube (Opay)'
+      }
+    },
+    crypto: {
+      trc20: {
+        label: 'USDT TRC20 (TRON)',
+        address: 'TKDQistMph4TwRmY15e62NFHjdtazRFfoQ'
+      },
+      bep20: {
+        label: 'USDT BEP20 (BSC)',
+        address: '0xf85dfc0091af8155f986d78d3d055eb3ccbdb46f'
+      }
+    }
+  };
+
+  const PLANS = {
+    bot: {
+      monthly: { label: 'Monthly', price: 50 },
+      yearly: { label: 'Yearly', price: 250 },
+      lifetime: { label: 'Lifetime', price: 500 }
+    },
+    mentorship: {
+      private: { label: 'Private Mentorship (5 Months)', price: 150 },
+      oneonone: { label: 'One-on-One Mentorship', price: 300 }
+    }
+  };
+
+
+  const serviceSelect = document.getElementById('service');
+  const planSelect = document.getElementById('plan');
+  const networkSelect = document.getElementById('network');
+  const walletDisplay = document.getElementById('walletAddr');
+  const summaryPlan = document.getElementById('summaryPlan');
+  const summaryNetwork = document.getElementById('summaryNetwork');
+  const summaryWallet = document.getElementById('summaryWallet');
+  const summaryAmount = document.getElementById('summaryAmount');
+  const payBtn = document.getElementById('payBtn');
+  const copyWalletBtn = document.getElementById('copyWallet');
+  const copyAllBtn = document.getElementById('copyAll');
+  const copySummaryBtn = document.getElementById('copySummary');
+  const toast = document.getElementById('toast');
+  const fullname = document.getElementById('fullname');
+  const email = document.getElementById('email');
+  const txid = document.getElementById('txid');
+  const note = document.getElementById('note');
+  const openWhatsAppHelp = document.getElementById('openWhatsAppHelp');
+  const methodSelect = document.getElementById('method');
+  const networkLabel = document.getElementById('networkLabel');
+
+  // Build plan dropdown only when service changes
+  function refreshPlans() {
+    const serviceVal = serviceSelect.value;
+    const planDropdown = planSelect;
+    planDropdown.innerHTML = ''; // Clear options
+
+    const servicePlans = PLANS[serviceVal];
+    for (const key in servicePlans) {
+      const plan = servicePlans[key];
+      const opt = document.createElement('option');
+      opt.value = key;
+      opt.textContent = `${plan.label} — $${plan.price}`;
+      planDropdown.appendChild(opt);
+    }
+  }
+      // ✅ Live USD→NGN conversion setup
+    let usdToNgnRate = null;
+
+    async function fetchUsdToNgnRate() {
+    try {
+      const res = await fetch("https://open.er-api.com/v6/latest/USD");
+      const data = await res.json();
+      usdToNgnRate = data?.rates?.NGN || 1500;
+      console.log("✅ Live USD→NGN rate:", usdToNgnRate);
+    } catch (e) {
+      console.warn("⚠️ Failed to fetch NGN rate, using fallback 1500");
+      usdToNgnRate = 1500;
+    }
+    updateSummary(); // ✅ refresh amount after fetching
+  }
+
+
+    // Helper to convert USD → NGN
+    function convertUsdToNgn(usdAmount) {
+      if (!usdToNgnRate) return null;
+      const ngnValue = usdAmount * usdToNgnRate;
+      return "₦" + ngnValue.toLocaleString("en-NG", { maximumFractionDigits: 0 });
+    }
+
+  // Update summary (price, wallet, etc.)
+  function updateSummary() {
+    const serviceVal = serviceSelect.value;
+    const planVal = planSelect.value;
+    const methodVal = methodSelect.value;
+    const networkVal = networkSelect.value;
+
+    const selectedPlan = PLANS[serviceVal][planVal];
+    let accountOrWallet;
+
+    if (methodVal === 'bank') {
+      accountOrWallet = ACCOUNTS_AND_WALLETS.bank[networkVal];
+      walletDisplay.textContent = accountOrWallet.number;
+
+      const currencyUpper = networkVal.toUpperCase();
+      summaryNetwork.textContent = `${currencyUpper} Account`;
+      summaryWallet.textContent = accountOrWallet.number;
+    } else {
+      accountOrWallet = ACCOUNTS_AND_WALLETS.crypto[networkVal];
+      walletDisplay.textContent = accountOrWallet.address;
+      summaryNetwork.textContent = networkVal.toUpperCase();
+      summaryWallet.textContent = accountOrWallet.address;
+    }
+
+    summaryPlan.textContent = `${selectedPlan.label} — $${selectedPlan.price}`;
+
+    // If method is bank and NGN is selected → show converted naira value
+    if (methodVal === "bank" && networkVal === "ngn" && usdToNgnRate) {
+      const converted = convertUsdToNgn(selectedPlan.price);
+      summaryAmount.textContent = converted;
+    } else {
+      summaryAmount.textContent = `$${selectedPlan.price}`;
+    }
+
+    updateQR();
+  }
+
+  // ✅ Generate or update QR code dynamically
+  function updateQR() {
+    const methodVal = methodSelect.value;
+    const networkVal = networkSelect.value;
+    const qrContainer = document.getElementById("qrContainer");
+    const summaryNetwork = document.getElementById("summaryNetwork");
+    const summaryNetworkExtra = summaryNetwork.nextElementSibling;
+
+    qrContainer.innerHTML = `<div class="qr-loader"></div>`;
+
+    if (methodVal === "crypto") {
+      const address = ACCOUNTS_AND_WALLETS.crypto[networkVal].address;
+      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?data=${encodeURIComponent(address)}&size=200x200`;
+      summaryNetworkExtra.textContent = "Scan the code";
+
+      setTimeout(() => {
+        qrContainer.innerHTML = `
+          <img src="${qrUrl}" alt="QR for ${networkVal}"
+               style="width:100%;height:100%;object-fit:contain;border-radius:12px;display:block;">
+        `;
+      }, 600);
+
+    } else if (methodVal === "bank") {
+      const currency = networkVal.toLowerCase();
+      summaryNetworkExtra.textContent = `${currency.toUpperCase()} Account`;
+
+      setTimeout(() => {
+        let logoPath = "";
+        if (currency === "ngn") {
+          logoPath = "opay.png";
+        } else if (currency === "usd") {
+          logoPath = "greylogo.png";
+        }
+
+        // ✅ Create image programmatically and handle error fallback
+        const img = new Image();
+        img.src = logoPath;
+        img.alt = `${currency.toUpperCase()} Logo`;
+        img.style = `
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 12px;
+        display: block;
+      `;
+
+        img.onerror = function () {
+          qrContainer.innerHTML = `<div style='color:#999;font-size:14px;text-align:center;padding:10px'>
+            ⚠️ Unable to load ${logoPath}. Make sure the image file exists and matches the exact name.
+          </div>`;
+        };
+        qrContainer.innerHTML = "";
+        qrContainer.appendChild(img);
+      }, 500);
+    }
+  }
+
+  function refreshNetworkOptions() {
+    const method = methodSelect.value;
+    networkSelect.innerHTML = '';
+
+    if (method === 'bank') {
+      networkLabel.textContent = 'Currency';
+      networkSelect.add(new Option('USD', 'usd'));
+      networkSelect.add(new Option('NGN (Naira)', 'ngn'));
+    } else {
+      networkLabel.textContent = 'Payment Network (USDT)';
+      networkSelect.add(new Option('USDT TRC20 (TRON)', 'trc20'));
+      networkSelect.add(new Option('USDT BEP20 (BSC)', 'bep20'));
+    }
+    updateSummary();
+  }
+
+  methodSelect.addEventListener('change', refreshNetworkOptions);
+  serviceSelect.addEventListener('change', () => { refreshPlans(); updateSummary(); });
+  planSelect.addEventListener('change', updateSummary);
+  networkSelect.addEventListener('change', updateSummary);
+
+  // Clipboard helper
+  async function copyToClipboard(text, message = 'Copied') {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(message);
+    } catch {
+      const t = document.createElement('textarea');
+      t.value = text;
+      document.body.appendChild(t);
+      t.select();
+      document.execCommand('copy');
+      document.body.removeChild(t);
+      showToast(message);
+    }
+  }
+
+  function showToast(msg = 'Copied') {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+  }
+
+  copyWalletBtn.addEventListener('click', () =>
+    copyToClipboard(walletDisplay.textContent, 'Wallet copied')
+  );
+
+  copyAllBtn.addEventListener("click", () => {
+    const serviceVal = serviceSelect.value;
+    const planVal = planSelect.value;
+    const methodVal = methodSelect.value;
+    const networkVal = networkSelect.value;
+    const selectedPlan = PLANS[serviceVal][planVal];
+    const walletOrAccount = walletDisplay.textContent.trim();
+
+    if (!walletOrAccount) return showToast("No wallet/account to copy");
+
+    const details = [
+      `Name: ${fullname.value || "[No name]"}`,
+      `Service: ${serviceVal === "bot" ? "Trading Bot" : "Mentorship"}`,
+      `Plan: ${selectedPlan.label} — $${selectedPlan.price}`,
+      `Payment Method: ${methodVal === "bank" ? "Bank Transfer" : "Crypto"}`,
+      methodVal === "bank"
+        ? `Currency: ${networkVal.toUpperCase()}`
+        : `Network: ${networkVal.toUpperCase()}`,
+      `Wallet/Account: ${walletOrAccount}`,
+    ].join("\n");
+
+    copyToClipboard(details, "All payment details copied");
+  });
+
+  copySummaryBtn.addEventListener('click', () => {
+    const serviceVal = serviceSelect.value;
+    const planVal = planSelect.value;
+    const selectedPlan = PLANS[serviceVal][planVal];
+    const summary = `${selectedPlan.label} — $${selectedPlan.price} on ${networkSelect.value.toUpperCase()} to ${walletDisplay.textContent}`;
+    copyToClipboard(summary, 'Summary copied');
+  });
+
+  // ✅ WhatsApp redirection
+  // ✅ WhatsApp redirection
+payBtn.addEventListener("click", () => {
+  const serviceVal = serviceSelect.value;
+  const planVal = planSelect.value;
+  const methodVal = methodSelect.value;
+  const networkVal = networkSelect.value;
+  const selectedPlan = PLANS[serviceVal][planVal];
+  const walletOrAccount = walletDisplay.textContent.trim();
+
+  const amountText =
+    methodVal === "bank" && networkVal === "ngn" && usdToNgnRate
+      ? convertUsdToNgn(selectedPlan.price)
+      : `$${selectedPlan.price}`;
+
+  const message = encodeURIComponent(
+    `Hello Mr. Creed 👋,\n\nI've made a payment for:\n\n` +
+    `• Name: ${fullname.value || "[No name]"}\n` +
+    `• Service: ${serviceVal === "bot" ? "Trading Bot" : "Mentorship"}\n` +
+    `• Plan: ${selectedPlan.label} — ${amountText}\n` +
+    `• Payment Method: ${methodVal === "bank" ? "Bank Transfer" : "Crypto"}\n` +
+    (methodVal === "bank"
+      ? `• Currency: ${networkVal.toUpperCase()}`
+      : `• Network: ${networkVal.toUpperCase()}`) +
+    `\n• Wallet/Account: ${walletOrAccount}\n\n` +
+    `Please verify and confirm my payment.`
+  );
+
+  const whatsappUrl = `https://wa.me/2347063665516?text=${message}`;
+  window.open(whatsappUrl, "_blank");
+});
+
+
+  openWhatsAppHelp.addEventListener('click', () => {
+    const msg = encodeURIComponent('Hello Creed Grace, I need help with my payment.');
+    window.open(`https://wa.me/2347063665516?text=${msg}`, '_blank');
+  });
+
+  // Initial load
+(async function initPage() {
+  await fetchUsdToNgnRate(); // fetch rate first
+  refreshPlans();
+  refreshNetworkOptions();
+  updateSummary();
+  fullname.focus();
+})();
+// 🔁 Fetch exchange rate once, then refresh every 30 minutes
+fetchUsdToNgnRate();
+setInterval(fetchUsdToNgnRate, 30 * 60 * 1000);
+
+</script>
+
+</body>
+</html>

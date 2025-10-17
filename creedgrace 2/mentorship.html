@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mentorship | Creedgrace</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicons/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fff;
+      color: #111;
+      margin: 0;
+      padding: 0;
+      height: 100%;
+    }
+
+    .top-links {
+    background-color: transparent;
+    padding: 14px 0 10px;
+    text-align: center;
+    font-size: 14.5px;
+    font-weight: 600;
+    border-bottom: 1px solid #eaeaea;
+  }
+
+  .top-links a {
+    position: relative;
+    color: #111;
+    text-decoration: none;
+    margin: 0 18px;       /* ✅ spacing between links */
+    display: inline-block;
+  }
+
+  .top-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background-color: #C9A43F;
+    transition: width 0.3s ease-in-out;
+  }
+
+  .top-links a:hover::after {
+    width: 100%;
+  }
+
+    /* Hero Section */
+    /* Hero Section */
+    .mentorship-hero {
+      position: relative;
+      height: 80vh; /* reduced from 100vh */
+      background: url('ment hero.png') center center / cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .mentorship-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.25); /* subtle dark overlay */
+  z-index: 1;
+}
+.hero-logo {
+position: absolute;
+top: 18px;
+left: 25px;
+height: 40px;
+z-index: 3;
+}
+.hero-brand-text {
+  position: absolute;
+  top: 18px;
+  right: 25px;
+  font-weight: 800;
+  font-size: 18px;
+  color: #1a3a28; /* Dark green like your site theme */
+  z-index: 3;
+}
+.hero-content {
+position: relative;
+z-index: 2;
+color: #fff; /* optional: makes text white for better contrast */
+max-width: 800px;
+padding: 0 20px;
+text-align: center;
+}
+    .hero-content h1 {
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      font-size: 17px;
+      font-weight: 500;
+      color: #f0f0f0; /* light text */
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6); /* add shadow for readability */
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .hero-content .cta-btn {
+      padding: 12px 28px;
+      background-color: #1a3a28;
+      color: white;
+      font-weight: 600;
+      border: 2px solid #1a3a28;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .hero-content .cta-btn:hover {
+      background-color: transparent;
+      color: #c4a240;
+      border-color: #c4a240;
+    }
+    .about-mentorship {
+      background: linear-gradient(to bottom, #fff, #f9f9f9);
+      padding: 60px 20px;
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+      border-top: 1px solid #eee;
+      border-bottom: 1px solid #eee;
+    }
+
+    .about-mentorship .container {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 0 10px;
+    }
+
+    /* === UNIVERSAL SECTION TITLE === */
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #1a3a28;
+    text-align: center;
+    margin-bottom: 45px;
+    position: relative;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    animation: fadeInDown 0.8s ease;
+  }
+
+  /* 🔸 The universal gold dot underneath titles */
+  .section-title::after {
+    content: "";
+    position: absolute;
+    bottom: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 10px;
+    background: radial-gradient(circle, #C9A43F 0%, rgba(201,164,63,0.2) 70%);
+    border-radius: 50%;
+    animation: glowPulse 1.8s infinite ease-in-out;
+  }
+
+  /* 💡 Optional modifier for sections that prefer a gold bar instead of dot */
+  .section-title.bar::after {
+    width: 70px;
+    height: 4px;
+    background: #C9A43F;
+    border-radius: 10px;
+    animation: none;
+  }
+  @keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 0 rgba(201,164,63,0.4); }
+    50% { box-shadow: 0 0 8px rgba(201,164,63,0.6); }
+  }
+
+    .about-text {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: #333;
+      margin-bottom: 22px;
+    }
+    /* --- What You'll Get Section Improvements (with old structure restored) --- */
+    .what-you-get-list {
+      background: linear-gradient(to bottom, #fff 0%, #f9f9f9 80%, #fff 100%);
+      padding: 40px 40px 60px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+  /* Benefit list */
+  .benefit-list {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 20px;
+  }
+
+  .benefit-list li {
+    position: relative;
+    padding-left: 45px;
+    font-size: 1.15rem;
+    color: #1a3a28;
+    line-height: 1.6;
+    margin-bottom: 28px;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .benefit-list li.show {
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  .benefit-list li.show:nth-child(1) { animation-delay: 0.2s; }
+  .benefit-list li.show:nth-child(2) { animation-delay: 0.4s; }
+  .benefit-list li.show:nth-child(3) { animation-delay: 0.6s; }
+  .benefit-list li.show:nth-child(4) { animation-delay: 0.8s; }
+  .benefit-list li.show:nth-child(5) { animation-delay: 1.0s; }
+  .benefit-list li.show:nth-child(6) { animation-delay: 1.2s; }
+  .benefit-list li.show:nth-child(7) { animation-delay: 1.4s; }
+
+  .benefit-list li span {
+    font-size: 1.5rem;
+    margin-right: 8px;
+    color: #C9A43F;
+    position: absolute;
+    left: 0;
+    top: 2px;
+    opacity: 0;
+  }
+
+  .benefit-list li.show span {
+    animation: bounceIn 1s ease forwards;
+  }
+
+  .benefit-list li small {
+    display: block;
+    font-size: 0.95rem;
+    color: #444;
+    margin-top: 6px;
+    line-height: 1.6;
+  }
+
+  /* --- Animations --- */
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes bounceIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    60% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); }
+  }
+
+
+  /* === TRADING MASTERY SLIDESHOW (Refined) === */
+  .trading-mastery {
+    background: #ffffff;
+    color: #1a3a28;
+    text-align: center;
+    padding: 90px 20px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .trading-mastery .section-title {
+    margin-bottom: 18px;
+  }
+
+  .trading-mastery .section-subtitle {
+    color: #555;
+    font-size: 1rem;
+    margin-bottom: 55px;
+    animation: fadeUp 1s ease;
+  }
+  /* === TRADING MASTERY IMAGE CAROUSEL (CENTERED & POLISHED) === */
+  .carousel {
+    position: relative;
+    overflow: hidden;
+    max-width: 900px;
+    margin: 0 auto;
+    height: 460px; /* slightly taller */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 36px 0 0;
+  }
+
+  .carousel-track {
+    display: flex;
+    align-items: center;
+    transition: transform 1.8s cubic-bezier(0.77, 0, 0.175, 1);
+    will-change: transform;
+  }
+
+  /* 🎴 Card proportions — only the active one is truly visible */
+  .carousel-card {
+    flex: 0 0 65%; /* narrower for perfect centering */
+    height: 440px; /* slightly taller */
+    border-radius: 26px;
+    margin: 0 80px; /* pushes previews further out */
+    background-size: contain; /* ✅ show entire image */
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-color: #ffffff;
+    box-shadow: 0 0 25px rgba(26, 58, 40, 0.3);
+    transform: scale(0.8);
+    opacity: 0;
+    transition: transform 1.2s ease, opacity 1.2s ease, box-shadow 1.2s ease;
+  }
+
+  /* ✨ Active card — fully centered */
+  .carousel-card.active {
+    transform: scale(1);
+    opacity: 1;
+    z-index: 3;
+    box-shadow: 0 0 45px rgba(201, 164, 63, 0.55);
+  }
+
+  /* 🔹 Hide previews or push them way out (you can toggle visibility by changing opacity below) */
+  .carousel-card.prev,
+  .carousel-card.next {
+    transform: scale(0.9);
+    opacity: 0; /* 👈 set to 0.15 if you want faint edges visible */
+    z-index: 1;
+  }
+
+  /* Responsive: keep centered on mobile */
+  @media (max-width: 768px) {
+    .carousel {
+      height: 360px;
+    }
+    .carousel-card {
+      flex: 0 0 85%;
+      height: 340px;
+      margin: 0 40px;
+    }
+  }
+
+  /* Animations */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+/* --- How to Get Started --- */
+.get-started {
+  background: #fff;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.get-started-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #1a3a28; /* dark green */
+  margin-bottom: 50px;
+  position: relative;
+  animation: fadeInDown 0.8s ease;
+}
+
+.plan-cards {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.plan-card {
+  background: #fff;
+  border: none;
+  border-radius: 16px;
+  padding: 40px 28px;
+  width: 300px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  flex: 0 0 auto;
+ transition: all 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+ transform-origin: center center;
+  position: relative;
+  /* Start hidden for scroll animation */
+  opacity: 0;
+  transform: translateY(30px);
+}
+.plan-card.show {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.8s ease;
+}
+.plan-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 25px rgba(201, 164, 63, 0.45); /* ✅ gold glow */
+}
+
+
+.plan-card h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a3a28;
+  margin-bottom: 14px;
+}
+
+.plan-card .price {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #1a3a28;;
+  margin-bottom: 18px;
+}
+
+.plan-card .price small {
+  font-size: 1rem;
+  color: #666;
+}
+
+.plan-card .plan-desc {
+  font-size: 1rem;
+  color: #444;
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+/* ✅ Buttons shorter + professional */
+.plan-card .join-btn {
+  display: inline-block;
+  padding: 12px 22px;
+  background: #1a3a28;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 10px;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+.plan-card .join-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(201, 164, 63, 0.4); /* ✅ subtle gold glow */
+}
+
+/* Fade animations (already defined earlier but in case) */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.testimonials {
+  background-color: #fff;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.testimonial-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+
+/* Responsive stacking */
+@media (max-width: 768px) {
+  .get-started-flex {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .get-started-subtext {
+    text-align: center;
+  }
+}
+
+    .disclaimer-footer {
+      background-color: #f9f9f9;
+      padding: 11px 20px;
+      text-align: center;
+      font-size: 13px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 30px;
+      }
+
+      .hero-content p {
+        font-size: 15px;
+      }
+
+      .mentorship-hero {
+        height: 100vh;
+      }
+    }
+    @media (max-width: 768px) {
+  .mentor-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .mentor-text {
+    margin-top: 20px;
+  }
+
+  .mentor-text p {
+    text-align: center;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- 🔰 Nav Bar -->
+  <div class="top-links">
+    <a href="index.html" target="_blank">Home</a>
+    <a href="bot.html" target="_blank">Forex Bot</a>
+    <a href="contact.html"  target="_blank">Contant Us</a>
+  </div>
+  <!-- 🌟 Mentorship Hero Section -->
+  <section class="mentorship-hero">
+    <img src="logo3.png" alt="Creedgrace Logo" class="hero-logo" />
+    <div class="hero-brand-text">Creed Grace</div>
+    <div class="hero-content">
+      <h1>Join Our Mentorship Program</h1>
+      <p>Learn the proven trading strategies and mindset that drive consistent results. One-on-one sessions, guided frameworks, and weekly reviews tailored for your growth.</p>
+      <a href="payment.html" class="cta-btn">Apply Now</a>
+    </div>
+  </section>
+<section class="about-mentorship">
+  <div class="container">
+    <h2 class="section-title">What Creed Grace Mentorship is About</h2>
+    <p class="about-text">
+      At Creed Grace, mentorship goes beyond just signals and setups. We focus on transforming you into a confident, independent forex trader who understands market structure, liquidity, and smart money concepts from the ground up.
+    </p>
+    <p class="about-text">
+      Whether you're just starting out or refining your strategy, our mentorship is designed to give you clarity, consistency, and edge. From mastering psychological discipline to identifying high-probability trade setups, we walk the path with you — equipping you with proven systems, tools, and weekly support to help you grow both in skill and in mindset.
+    </p>
+  </div>
+</section>
+<section class="what-you-get-list">
+  <div class="container">
+    <h2 class="section-title">What You’ll Get</h2>
+    <ul class="benefit-list">
+      <li><span>📌</span> Personalized Trading Roadmap
+        <br><small>Step-by-step plan tailored to your level – whether you’re a complete beginner or already trading but struggling to stay consistent.</small>
+      </li>
+
+      <li><span>📌</span> Proven Strategies That Work
+        <br><small>No fluff, no random signals – you get the exact strategies I use to stay profitable and consistent in the markets.</small>
+      </li>
+
+      <li><span>📌</span> Live Practical Sessions
+        <br><small>Learn by doing, not just theory – I break down real-time trades and show you how to spot high-probability setups.</small>
+      </li>
+
+      <li><span>📌</span> Risk Management Mastery
+        <br><small>I teach you how to protect your capital, manage drawdowns, and grow your account with confidence.</small>
+      </li>
+
+      <li><span>📌</span> Psychological Edge
+        <br><small>Overcome fear, greed, and overtrading with mindset coaching designed to turn you into a disciplined trader.</small>
+      </li>
+
+      <li><span>📌</span> Direct Access & Support
+        <br><small>You get priority access to me for questions, feedback, and mentorship – so you’re never stuck.</small>
+      </li>
+
+      <li><span>📌</span> Accountability & Growth
+        <br><small>Regular check-ins and progress tracking to make sure you stay on the right path and actually hit your goals.</small>
+      </li>
+    </ul>
+
+  </div>
+</section>
+<!-- === TRADING MASTERY IMAGE CAROUSEL === -->
+<section class="trading-mastery" id="trading-mastery">
+  <h2 class="section-title">Trading Mastery</h2>
+  <p class="section-subtitle">Core pillars of the Creed Grace Mentorship</p>
+
+  <div class="carousel">
+    <div class="carousel-track">
+      <div class="carousel-card active" style="background-image: url('market-structure.jpg');"></div>
+      <div class="carousel-card" style="background-image: url('risk-management.png');"></div>
+      <div class="carousel-card" style="background-image: url('Liquidity.png');"></div>
+      <div class="carousel-card" style="background-image: url('trader-psychology.png');"></div>
+      <div class="carousel-card" style="background-image: url('execution-precision.png');"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ✅ How to Get Started Section -->
+<section class="get-started">
+  <div class="get-started-container">
+    <h2 class="section-title">Choose A Plan</h2>
+    <div class="plan-cards">
+
+      <!-- Private Mentorship -->
+  <div class="plan-card">
+    <h3>Private Mentorship</h3>
+    <p class="price">$150 <small>/ 5 months</small></p>
+    <p class="plan-desc">Group-based guidance, resources, and structured learning path.</p>
+    <a href="payment.html" class="join-btn">Join Now</a>
+  </div>
+
+  <!-- One-on-One Mentorship -->
+  <div class="plan-card">
+    <h3>One-on-One Mentorship</h3>
+    <p class="price">$300</p>
+    <p class="plan-desc">Personalized coaching with direct access to your mentor.</p>
+    <a href="payment.html" class="join-btn">Join Now</a>
+  </div>
+
+
+    </div>
+  </div>
+</section>
+
+
+  <!-- ⚠️ Disclaimer -->
+  <section class="disclaimer-footer">
+    <p><strong>Disclaimer:</strong> Creedgrace does not offer financial advice or guarantee profits. All trading involves risk. Results depend on individual commitment, discipline, and market behavior.</p>
+  </section>
+
+  <script>
+    // Animate benefit list items when they enter view
+    document.addEventListener("DOMContentLoaded", () => {
+      const items = document.querySelectorAll(".benefit-list li");
+
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("show");
+              observer.unobserve(entry.target); // play animation once
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+
+      items.forEach(item => observer.observe(item));
+    });
+
+    // Animate plan cards when they enter view
+    document.addEventListener("DOMContentLoaded", () => {
+      const cards = document.querySelectorAll(".plan-card");
+
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("show");
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+
+      cards.forEach(card => observer.observe(card));
+    });
+
+    // 🎠 Smooth centered looping carousel
+    document.addEventListener("DOMContentLoaded", () => {
+      const track = document.querySelector(".carousel-track");
+      const cards = Array.from(track.children);
+      let currentIndex = 0;
+      let autoSlide;
+
+      // Center calculation helper
+      function getCenteredOffset() {
+        const containerWidth = track.parentElement.offsetWidth;
+        const activeCard = cards[currentIndex];
+        const activeCardWidth = activeCard.offsetWidth;
+        const cardRect = activeCard.getBoundingClientRect();
+        const trackRect = track.getBoundingClientRect();
+
+        // Compute offset so the active card stays centered
+        const cardCenter = cardRect.left - trackRect.left + activeCardWidth / 2;
+        const containerCenter = containerWidth / 2;
+        return containerCenter - cardCenter;
+      }
+
+      // Update carousel visuals
+      function updateCarousel() {
+        cards.forEach(card => {
+          card.classList.remove("active", "prev", "next");
+          card.style.transition = "all 1.2s cubic-bezier(0.77, 0, 0.175, 1)";
+          card.style.opacity = "0";
+          card.style.transform = "scale(0.85)";
+          card.style.zIndex = "1";
+        });
+
+        const activeCard = cards[currentIndex];
+        activeCard.classList.add("active");
+        activeCard.style.opacity = "1";
+        activeCard.style.transform = "scale(1)";
+        activeCard.style.zIndex = "3";
+        activeCard.style.boxShadow = "0 0 45px rgba(201, 164, 63, 0.55)";
+
+        // Compute offset to center the active card
+        const offset = getCenteredOffset();
+        track.style.transition = "transform 1.8s cubic-bezier(0.77, 0, 0.175, 1)";
+        track.style.transform = `translateX(${offset}px)`;
+      }
+
+      function nextSlide() {
+        currentIndex = (currentIndex + 1) % cards.length;
+        updateCarousel();
+      }
+
+      function prevSlide() {
+        currentIndex = (currentIndex - 1 + cards.length) % cards.length;
+        updateCarousel();
+      }
+
+      // Auto-slide every 7 seconds
+      function startAutoSlide() {
+        autoSlide = setInterval(nextSlide, 7000);
+      }
+
+      function stopAutoSlide() {
+        clearInterval(autoSlide);
+      }
+
+      // Swipe gestures
+      let startX = 0;
+      track.addEventListener("touchstart", e => (startX = e.touches[0].clientX));
+      track.addEventListener("touchend", e => {
+        const endX = e.changedTouches[0].clientX;
+        if (startX - endX > 50) nextSlide();
+        else if (endX - startX > 50) prevSlide();
+      });
+
+      // Keyboard nav
+      document.addEventListener("keydown", e => {
+        if (e.key === "ArrowRight") nextSlide();
+        if (e.key === "ArrowLeft") prevSlide();
+      });
+
+      // Init
+      updateCarousel();
+      startAutoSlide();
+
+      // Pause on hover
+      track.addEventListener("mouseenter", stopAutoSlide);
+      track.addEventListener("mouseleave", startAutoSlide);
+
+      // Recenter on resize
+      window.addEventListener("resize", updateCarousel);
+    });
+  </script>
+
+
+</body>
+</html>
